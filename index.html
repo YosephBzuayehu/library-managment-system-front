@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debre Berhan University - Library Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <!-- <img src="images.avif" alt="DBU" class="brand-logo"> -->
+      <div>
+        <h2>DBU LMS</h2>
+        <small>Library Management</small>
+      </div>
+      <button id="closeSidebarBtn" class="close-sidebar" aria-label="Close sidebar">&times;</button>
+    </div>
+    <nav>
+      <ul>
+        <li data-page="dashboard" class="nav-item active" title="Dashboard"><span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span></li>
+        <li data-page="books" class="nav-item" title="Books"><span class="nav-icon">📚</span><span class="nav-label">Books</span></li>
+        <li data-page="users" class="nav-item" title="Users"><span class="nav-icon">👥</span><span class="nav-label">Users</span></li>
+        <li data-page="borrow" class="nav-item" title="Borrow/Return"><span class="nav-icon">📖</span><span class="nav-label">Borrow/Return</span></li>
+        <li data-page="reservations" class="nav-item" title="Reservations"><span class="nav-icon">📋</span><span class="nav-label">Reservations</span></li>
+        <li data-page="analytics" class="nav-item" title="Reports"><span class="nav-icon">📈</span><span class="nav-label">Reports</span></li>
+        <li data-page="changePassword" class="nav-item" title="Setting"><span class="nav-icon">⚙️</span><span class="nav-label">Setting</span></li>
+        <li id="logoutLink" class="nav-item logout" title="Logout"><span class="nav-icon">🔒</span><span class="nav-label">Logout</span></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="contact"><a href="mailto:library@dbu.edu.et">library@dbu.edu.et</a></div>
+      <button id="toggleSidebar" class="toggle-btn" aria-label="Toggle sidebar">☰</button>
+    </div>
+  </aside>
+
+  <header class="univ-header">
+    <div class="logo-section">
+      <img src="images.avif" alt="Debre Berhan University Logo" class="univ-logo">
+      <div class="univ-info">
+        <h1>Debre Berhan University</h1>
+        <p>Library Management System</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <input id="searchTop" placeholder="Search books with ISBN" aria-label="Top search">
+      <button id="profileBtn">Admin</button>
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Dashboard -->
+    <section id="dashboard" class="page active">
+      <div class="page-header">
+        <h1 class="section-title">Dashboard Overview</h1>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <h3>Total Books</h3>
+          <p id="totalBooks">0</p>
+        </div>
+        <div class="dash-card">
+          <h3>Borrowed Books</h3>
+          <p id="totalBorrowed">0</p>
+        </div>
+        <div id="cardReserved" class="dash-card" title="View reservations">
+          <h3>Reserved Books</h3>
+          <p id="totalReserved">0</p>
+        </div>
+        <div id="cardOverdue" class="dash-card" title="View overdue items">
+          <h3>Overdue Books</h3>
+          <p id="totalOverdue">0</p>
+        </div>
+      </div>
+
+      <h2 class="sub-title">Recent Activity</h2>
+      <button type="button" id="clearDataBtn" class="btn cancel" title="Temporarily clear local data for testing">Clear activity</button>
+      <div class="activity-card">
+        <ul class="activity-list" id="recentActivity">
+          <li>No recent activity yet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Change Password Page -->
+    <section id="changePassword" class="page">
+      <div class="page-header">
+          <h1>Change your account password</h1>
+        </div>
+
+      <div class="form-card">
+        <h2>Change your account password</h2>
+        <form id="passwordPageForm">
+          <label for="currentPassword">Current password</label>
+          <input type="password" id="currentPasswordPage" placeholder="Current password" name="currentpassword"     required>
+
+          <label for="newPassword">New password</label>
+          <input type="password" id="newPasswordPage" placeholder="New password (min 6 chars)" name="newpassword" required>
+
+          <label for="confirmPassword">Confirm new password</label>
+          <input type="password" id="confirmPasswordPage" placeholder="Confirm new password" name="confirmpassword" required>
+
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button type="submit" class="btn">Change Password</button>
+            <button type="button" id="cancelPasswordPage" class="btn cancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Books Management -->
+    <section id="books" class="page">
+      <div class="page-header">
+        <h1>Books</h1>
+        <div class="page-actions">
+          <button class="btn" id="addBookBtn">+ add New</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="booksTable">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>shelf_location</th>
+              <th>ISBN</th>
+              <th>Category</th>
+              <th>Copies</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+      <!-- Users Management -->
+      <section id="users" class="page">
+        <div class="page-header">
+          <h1>Users</h1>
+          <div class="page-actions">
+            <button id="showUserFormBtn" class="btn">+ New Registration</button>
+          </div>
+        </div>
+
+        <div class="table-wrap user-table">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Role</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- User Modal -->
+      <div id="userModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2 id="userFormTitle">Register User</h2>
+          <form id="userForm">
+            <label for="userid">User ID (unique)</label>
+            <input type="text" id="userid" name="userid" placeholder="e.g. u123" required>
+
+            <label for="firstname">First Name</label>
+            <input type="text" id="firstname" name="firstname" placeholder="First name" required>
+
+            <label for="lastname">Last Name</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Last name" required>
+
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="student">Student</option>
+              <option value="instructor">lecturer</option>
+              <option value="student">Staff</option>
+              <option value="other">Other</option>
+            </select>
+
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email" placeholder="email@example.com">
+
+            <label for="phonenumber">Phone Number</label>
+            <input type="text" id="phonenumber" name="phonenumber" placeholder="+251...">
+
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button type="submit" class="btn">Save</button>
+              <button type="button" id="cancelUserForm" class="btn cancel">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+   <!-- Borrow / Return -->
+<section id="borrow" class="page">
+  <h1 class="section-title">Borrow / Return Books</h1>
+
+  <!-- Borrow Form -->
+  <div class="form-card">
+    <h2>Issue a Book</h2>
+    <form id="borrowForm">
+      <label for="borrowUserId">User ID</label>
+      <input type="text" id="borrowUserId" placeholder="User ID (e.g. u123)" name="userid" required>
+      <label for="borrowISBN">Book ISBN</label>
+      <input type="text" id="borrowISBN" placeholder="Book ISBN" name="isbn" required>
+      <label for="borrowDays">Number of days to borrow</label>
+      <input type="number" id="borrowDays" min="1"  name="day" required>
+      <button class="btn" type="submit">Borrow Book</button>
+    </form>
+  </div>
+
+  <!-- Return Form -->
+  <div class="form-card">
+    <h2>Return a Book</h2>
+    <form id="returnForm">
+      <label for="returnUserId">User ID</label>
+      <input type="text" id="returnUserId" placeholder="User ID (e.g. u123)" name="userid" required>
+      <label for="returnISBN">Book ISBN</label>
+      <input type="text" id="returnISBN" placeholder="Book ISBN" name="isbn" required>
+      <button class="btn" type="submit">Return Book</button>
+    </form>
+  </div>
+
+  <!-- Borrow List -->
+  <h2 class="sub-title">Borrowed Books List</h2>
+  <div id="borrowFilterBar" class="muted" style="margin-bottom:8px;display:none">
+    Showing borrows for <strong id="borrowFilterName"></strong>
+    <button id="clearBorrowFilter" class="btn" style="margin-left:8px">Clear</button>
+  </div>
+  <table id="borrowTable">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>ISBN</th>
+        <th>Days</th>
+        <th>Borrowed Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Renew</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+
+ <!-- Reservations -->
+<section id="reservations" class="page">
+  <h1 class="section-title">Book Reservations</h1>
+
+  <!-- Reservation Form -->
+  <div class="form-card">
+    <h2>Reserve a Book</h2>
+    <form id="reserveForm">
+      <label for="reserveUser">User Name</label>
+      <input type="text" id="reserveUser" placeholder="User Name" name="username"   required>
+      <label for="reserveISBN">Book ISBN</label>
+      <input type="text" id="reserveISBN" placeholder="Book ISBN" name="isbn" required>
+      <button class="btn" type="submit">Reserve Book</button>
+    </form>
+  </div>
+
+  <!-- Active Reservations Table -->
+  <h2 class="sub-title">Active Reservations</h2>
+  <table id="reserveTable">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>ISBN</th>
+        <th>Reservation Date</th>
+        <th>Status</th>
+        <th>Notification</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+
+
+  <!-- Analytics -->
+<section id="analytics" class="page">
+  <h1 class="section-title">Reports & Analytics</h1>
+
+  <div class="analytics-grid">
+    <div class="stat-card">
+      <h3>Most Borrowed Book</h3>
+      <p id="mostBorrowedBook" class="clickable" title="Click to view this book">N/A</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Most Active User</h3>
+      <p id="mostActiveUser" class="clickable" title="Click to view this user's borrows">N/A</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Borrowed</h3>
+      <p id="totalBorrowedReports">0</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Returns</h3>
+      <p id="totalReturns">0</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Inventory Count</h3>
+      <p id="inventoryCount">0</p>
+    </div>
+  </div>
+
+  <!-- Quick Issue removed as requested -->
+
+  <!-- Chart Placeholder -->
+
+  <h2 class="sub-title">Borrowing Trends</h2>
+  <div class="chart-box" id="analyticsText">
+    <p id="analyticsSummary">Loading analysis...</p>
+    <h3 style="margin-top:12px">Borrowing Trends (by words)</h3>
+    <ul id="borrowTrendsList" class="activity-list" style="margin-top:8px">
+      <li>No data yet.</li>
+    </ul>
+  </div>
+
+  <h2 class="sub-title">Recent Returns</h2>
+  <div class="chart-box">
+    <ul id="recentReturnsList" class="activity-list" style="margin-top:8px">
+      <li>No recent returns yet.</li>
+    </ul>
+  </div>
+
+  <h2 class="sub-title">Overdue Report</h2>
+  <ul id="overdueList" class="activity-list">
+    <li>No overdue books right now.</li>
+  </ul>
+</section>
+
+  </main>
+
+  <!-- Add/Edit Book Modal -->
+  <div id="bookModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalTitle">Add Book</h2>
+      <form id="bookForm">
+          <label for="bookTitle">Title</label>
+          <input type="text" id="bookTitle" placeholder="Title" name="title" required><br>
+          <label for="bookAuthor">Author</label>
+          <input type="text" id="bookAuthor" placeholder="Author" name="author" required><br>
+          <label for="bookPublisher">shelf_location</label>
+          <input type="text" id="bookPublisher" placeholder="Physical location in library" name="shelf"  required><br>
+          <label for="bookISBN">ISBN</label>
+          <input type="text" id="bookISBN" placeholder="ISBN" name="isbn"      required><br>
+          <label for="bookCategory">Category</label>
+          <input type="text" id="bookCategory" placeholder="Category" name="catagory" required><br>
+          <label for="bookCopies">Number of copies</label>
+          <input type="number" id="bookCopies" placeholder="Number of copies" name="number" required><br>
+          <label for="bookStatus">Status</label>
+          <select id="bookStatus" name="status">
+           <option value="available">Available</option>
+              <option value="borrowed">Borrowed</option>
+              <option value="reserved">Reserved</option>
+              <option value="overdue">Overdue</option>
+          </select><br>
+          <button type="submit" class="btnn">appdate Book</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

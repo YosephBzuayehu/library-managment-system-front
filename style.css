@@ -1,0 +1,1636 @@
+:root{
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --primary: #0056a1; /* DBU blue */
+  --accent: #2980b9;
+  --muted: #7a8a99;
+  --success: #27ae60;
+  --side: rgb(21, 21, 70);
+  /* Responsive helpers */
+  --sidebar-wide: 200px;        /* desktop sidebar width */
+  --sidebar-collapsed: 64px;    /* icons-only width */
+  --sidebar-mobile-wide: 80px; /* overlay width for small devices (reduced) */
+  --max-content-width: 1200px;
+}
+
+/* Reset */
+*{
+  box-sizing:border-box;
+  margin:0;padding:0
+}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#16313d}
+
+/* Responsive base font sizing */
+html{font-size:clamp(14px, 1.35vw, 16px)}
+
+/* Layout */
+.sidebar{width:var(--sidebar-wide);min-height:100vh;background:linear-gradient(180deg,var(--side),#083b6a);color:#fff;position:fixed;left:0;top:0;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;position:relative;padding-left:6px}
+.brand-logo{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.brand h2{font-size:18px;margin-bottom:2px; margin-left: 30px;}
+.brand small{font-size:11px;color:rgba(255,255,255,0.85);margin-left: 30px;}
+.sidebar nav ul{list-style:none;margin-top:18px}
+.sidebar nav ul li{padding:10px 12px;border-radius:8px;cursor:pointer;color:#e6f0fb}
+.sidebar nav ul li:hover{background:rgba(255,255,255,0.06);color:#fff}
+.sidebar-footer{display:flex;align-items:center;gap:10px}
+.sidebar-footer .contact{font-size:12px;color:rgba(255,255,255,0.9)}
+.sidebar-footer .contact a{color:inherit;text-decoration:none;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);border:none}
+.sidebar-footer .contact a:hover{background:rgba(255,255,255,0.04)}
+.toggle-btn{background:transparent;border:1px solid rgba(255,255,255,0.08);color:#fff;padding:6px 8px;border-radius:6px;cursor:pointer}
+
+.univ-header{position:fixed;left:var(--sidebar-wide);right:0;top:0;height:64px;background:var(--primary);display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#fff;z-index:900;box-shadow:0 6px 18px rgba(3,27,58,0.15)}
+.logo-section{display:flex;align-items:center;gap:12px}
+.univ-logo{height:48px;width:100px;border-radius:8px;object-fit:cover}
+.univ-info h1{font-size:16px}
+.univ-info p{font-size:12px;opacity:0.95}
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.header-actions input{padding:8px 12px;border-radius:50px;border:none;width:auto;flex:1;min-width:120px}
+.header-actions button{background:rgba(255,255,255,0.12);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+.main-content{margin-left:var(--sidebar-wide);padding:92px 24px 40px;min-height:100vh;max-width:var(--max-content-width);margin-right:auto}
+.page{display:none}
+.page.active{display:block}
+
+.page-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.page-header h1{font-size:20px}
+.page-actions{display:flex;gap:10px;align-items:center}
+
+.btn{background:var(--accent);color:#fff;padding:9px 12px;border-radius:15px;border:none;cursor:pointer;margin-top: 10px;}
+.btn:hover{background:#2f8ec2}
+
+/* Add Book modal primary action */
+.btnn{background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btnn:hover{background:#044f8a}
+
+/* Generic cancel / secondary button */
+.btn.cancel{background:#eeeeee;color:#111;border:1px solid #d0d7de;padding:9px 12px;border-radius:8px}
+.btn.cancel:hover{background:#e1e6ea}
+
+/* Cards and grids */
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.dash-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(9,30,48,0.06);text-align:center}
+.dash-card h3{font-size:14px;color:var(--muted);margin-bottom:8px}
+.dash-card p{font-size:22px;font-weight:700}
+
+.activity-card,.form-card,.chart-box{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(9,30,48,0.06);margin-bottom: 30px;}
+.stat-card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(3,27,58,0.06);box-shadow:0 6px 20px rgba(8,37,66,0.03);text-align:center}
+.stat-card h3{font-size:14px;color:var(--muted);margin-bottom:8px}
+.stat-card p{font-size:22px;font-weight:700}
+.stat-card, .dash-card{cursor:default}
+.stat-card .clickable, .dash-card .clickable, .stat-card.clickable, .clickable{cursor:pointer}
+.stat-card:hover, .dash-card:hover{box-shadow:0 8px 26px rgba(8,37,66,0.06)}
+
+/* flash highlight for dashboard elements when navigated from reports */
+.flash-highlight{animation:flash 1s ease-in-out;}
+@keyframes flash{0%{box-shadow:0 6px 18px rgba(9,30,48,0.06)}50%{box-shadow:0 10px 30px rgba(41,128,185,0.25)}100%{box-shadow:0 6px 18px rgba(9,30,48,0.06)}}
+.activity-list{list-style:none}
+.activity-list li{padding:10px;border-bottom:1px solid #f0f3f7}
+
+/* Table */
+.table-wrap{background:var(--card);padding:8px;border-radius:20px;box-shadow:0 6px 18px rgba(9,30,48,0.04)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #f0f3f7;font-size:14px}
+th{background:transparent;color:var(--muted);font-weight:700}
+.actions .small-btn{padding:6px 8px;border-radius:8px;border:none;cursor:pointer;margin-right:6px}
+.small-btn.edit{background:#27ae60;color:#fff}
+.small-btn.delete{background:#e74c3c;color:#fff}
+
+/* Make tables horizontally scrollable on small screens */
+.table-wrap{overflow-x:auto}
+
+/* Make action buttons adapt on very small screens */
+@media (max-width:420px){
+  .small-btn{display:inline-block;padding:6px 8px;font-size:12px;margin-bottom:6px}
+}
+
+/* Forms inputs */
+input[type=text],input[type=date],input[type=number],select{padding:10px;margin-bottom: 5px;   border-radius:50px;border:1px solid #e6eef6;background:#fbfdff;width:100%}
+input:focus,select:focus{outline:none;box-shadow:0 6px 18px rgba(9,30,48,0.06)}
+
+/* Modal (replaces old modal style) */
+.modal{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(4,18,38,0.6);align-items:center;justify-content:center;padding:20px;z-index:1200;border-radius: 30px;}
+.modal.open{display:flex}
+.modal-content{width:100%;max-width:520px;border-radius: 50px;    background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(5,20,40,0.12);position:relative}
+.modal-content h2{margin-bottom:10px}
+.close{position:absolute;right:12px;top:10px;font-size:20px;cursor:pointer}
+/* modal form labels */
+.modal-content label{display:block;margin-top:8px;color:#000;font-size:13px}
+
+/* Responsive */
+@media (max-width: 900px){
+  /* Mobile layout: hide sidebar off-canvas by default. Open via .mobile-open */
+  .sidebar{width:0px;padding:12px;position:fixed;left:0;top:0;transform:translateX(-110%);z-index:1100}
+  .sidebar .brand h2, .sidebar .brand small{display:none}
+  /* keep nav structure but hide labels until opened */
+  .sidebar nav ul li{display:flex;align-items:center;gap:8px;padding:10px}
+  .sidebar nav ul li .nav-label{display:none}
+  /* header and main content take full width when sidebar hidden */
+  .univ-header{left:0}
+  .main-content{margin-left:0;padding-top:92px}
+  /* When sidebar is opened on small screens show full items */
+  .sidebar.mobile-open{transform:translateX(0);background:linear-gradient(180deg,var(--primary),#083b6a);width:var(--sidebar-mobile-wide);height:100vh;left:0;top:0}
+  .sidebar.mobile-open .brand h2, .sidebar.mobile-open .brand small{display:block}
+  .sidebar.mobile-open nav ul li .nav-label{display:block}
+  /* If collapsed is applied on small screens ensure it remains hidden */
+  .sidebar.collapsed{transform:translateX(-110%)}
+}
+@media (max-width: 640px){
+  /* Keep header search visible on small devices but reduce width */
+  .header-actions input{display:block;width:auto;padding:6px;flex:1;min-width:120px}
+  /* Very small screens: keep sidebar hidden off-canvas by default */
+  .sidebar{width:var(--sidebar-mobile-wide);position:fixed;left:0;top:0;transform:translateX(-110%);z-index:1100}
+  .sidebar .brand h2, .sidebar .brand small{display:none}
+  .sidebar nav ul li{display:flex;align-items:center;gap:8px;padding:10px}
+  .sidebar nav ul li .nav-label{display:none}
+  .sidebar.mobile-open{transform:translateX(0);width:var(--sidebar-mobile-wide)}
+  .univ-header{left:0}
+  .main-content{margin-left:0;padding-top:140px}
+  /* hide profile button on small devices so header only shows menu, logo and search */
+  #profileBtn{display:none}
+  .sidebar.collapsed{transform:translateX(-110%)}
+}
+
+.sidebar.mobile-open{width:var(--sidebar-mobile-wide)}
+
+/* Full-width header/main when sidebar is hidden (JS adds .full-width) */
+.univ-header.full-width{left:0 !important}
+.main-content.full-width{margin-left:0 !important;max-width:none !important;padding-left:24px}
+.no-scroll{overflow:hidden}
+.close-sidebar{display:block;position:absolute;right:8px;top:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:18px;padding:6px 8px;border-radius:10px;cursor:pointer;z-index:1200}
+/* Hide the close affordance when the sidebar is collapsed to icon-only */
+.sidebar.collapsed .close-sidebar{display:none}
+/* Keep the button visible when mobile overlay is open (ensure high stacking) */
+.sidebar.mobile-open .close-sidebar{display:block;z-index:2200}
+
+/* Hide the close (×) button on small devices so it doesn't appear next to the brand */
+@media (max-width: 900px) {
+  .sidebar .close-sidebar{display:none !important;margin-left: 130px;border: none;}
+}
+
+/* Ensure sidebar width transitions smoothly */
+.sidebar{transition:transform 220ms ease,width 220ms ease}
+
+/* Collapsed sidebar (toggle) */
+.sidebar.collapsed{width:64px}
+.sidebar.collapsed .brand h2, .sidebar.collapsed .brand small{display:none}
+.sidebar.collapsed .brand-logo{width:40px;height:40px}
+.sidebar.collapsed .sidebar-footer .contact{display:none}
+/* Keep nav items visible but hide only their labels when collapsed - show icons */
+.sidebar.collapsed nav ul li{display:flex;align-items:center;gap:8px;padding:10px}
+.sidebar.collapsed nav ul li .nav-label{display:none}
+
+/* Nav icon appearance and hover behavior */
+.nav-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;font-size:18px;transition:transform 160ms ease, background-color 160ms ease;}
+.nav-item:hover .nav-icon{background:rgba(255,255,255,0.06);transform:scale(1.06)}
+.sidebar.collapsed .nav-item .nav-icon{margin:0 auto}
+.nav-item .nav-icon:active{transform:scale(0.98)}
+.sidebar.collapsed + .univ-header, .univ-header.collapsed{left:64px}
+.sidebar.collapsed ~ .main-content{margin-left:64px}
+.sidebar, .univ-header, .main-content{transition:all 240ms ease}
+
+/* Header menu button - visible on small devices */
+.menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff;font-size:18px;padding:8px 10px;border-radius:8px}
+.menu-btn:hover{background:rgba(255,255,255,0.06)}
+@media (max-width:900px){.menu-btn{display:inline-block}}
+/* Change Password page form tweaks */
+#changePassword .form-card{max-width:520px;margin:12px 0; margin-left:10px}
+#changePassword label{display:block;margin-top:8px;color:black;font-size:13px; margin-left: 10px;}
+
+/* Ensure buttons stack on narrow screens */
+@media (max-width:420px){
+  #changePassword .form-card .btn{flex:1}
+  #changePassword .form-card div{flex-direction:column}
+}
+
+/* Better styling for change password page */
+#changePassword .form-card{padding:20px;border-radius:12px}
+#changePassword .form-card input{padding:12px;border-radius:80px;border:1px solid #e6eef6;background:#fbfdff;margin-top:6px}
+#changePassword .form-card .btn{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px}
+#changePassword .form-card .btn:hover{background:#2f8ec2}
+#changePassword .form-card h2{margin-bottom:8px}
+
+/* Sidebar logout styling */
+.nav-item.logout{margin-top:8px;color:#ffdede}
+.nav-item.logout:hover{background:rgba(255,255,255,0.06);color:#fff}
+
+/* Make form-card center on larger screens */
+.form-card{max-width:760px}
+@media(min-width:900px){
+  #changePassword .form-card{margin-left:10px;margin-right:auto}
+}
+
+/* Ensure responsive inputs and labels across pages */
+input, select, textarea{width:100%;max-width:100%}
+label{display:block;margin-bottom:6px;font-size:14px;color:black;margin-left:20px;}
+
+/* Small utilities */
+.muted{color:var(--muted)}
+.status-badge{padding:6px 10px;border-radius:999px;color:#fff;font-weight:700;font-size:12px}
+.status-available{background:var(--success)}
+.status-borrowed{background:#c0392b}
+.status-reserved{background:#f39c12}
+
+/* Add these at the bottom of your style.css file */
+
+/* Improved Responsive Grid System */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Better responsive tables */
+@media (max-width: 768px) {
+  .table-wrap {
+    border-radius: 8px;
+    padding: 4px;
+    overflow-x: auto;
+  }
+  
+  table {
+    font-size: 13px;
+  }
+  
+  th, td {
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+  
+  .small-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+    margin: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-grid,
+  .analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .dash-card,
+  .stat-card {
+    padding: 12px;
+  }
+  
+  .dash-card p,
+  .stat-card p {
+    font-size: 18px;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .page-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .header-actions {
+    gap: 6px;
+  }
+  
+  .header-actions input {
+    min-width: 100px;
+    max-width: 150px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .dashboard-grid,
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dash-card,
+  .stat-card {
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .dash-card h3,
+  .stat-card h3 {
+    margin-bottom: 0;
+    font-size: 13px;
+  }
+  
+  .dash-card p,
+  .stat-card p {
+    font-size: 16px;
+  }
+}
+
+/* Improved mobile sidebar */
+@media (max-width: 900px) {
+  .sidebar.mobile-open {
+    width: var(--sidebar-mobile-wide);
+    z-index: 2000;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .sidebar.mobile-open .nav-item {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  
+  .main-content {
+    transition: margin-left 0.3s ease;
+  }
+}
+
+/* Better modal responsiveness */
+@media (max-width: 640px) {
+  .modal-content {
+    max-width: 95%;
+    margin: 5px;
+    padding: 16px;
+  }
+  
+  .form-card {
+    padding: 16px;
+  }
+  
+  .form-card h2 {
+    font-size: 18px;
+  }
+}
+
+/* Improved button styling for small screens */
+@media (max-width: 480px) {
+  .btn, .btnn, .small-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  
+  .btn.cancel {
+    padding: 8px 10px;
+  }
+}
+
+/* Enhanced activity list for recent returns */
+#recentReturnsList li {
+  padding: 12px;
+  border-bottom: 1px solid #f0f3f7;
+  transition: background-color 0.2s ease;
+}
+
+#recentReturnsList li:hover {
+  background-color: #f8fafc;
+}
+
+#recentReturnsList .small-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#recentReturnsList .small-btn[data-action="viewBook"] {
+  background: var(--primary);
+  color: white;
+}
+
+#recentReturnsList .small-btn[data-action="viewBook"]:hover {
+  background: #044f8a;
+}
+
+#recentReturnsList .small-btn[data-action="undoReturn"] {
+  background: #e74c3c;
+  color: white;
+}
+
+#recentReturnsList .small-btn[data-action="undoReturn"]:hover {
+  background: #c0392b;
+}
+
+/* Return-specific styling for analytics */
+.return-item {
+  background: #f0f9ff;
+  border-left: 4px solid var(--accent);
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.return-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Ensure all interactive elements are touch-friendly */
+@media (max-width: 768px) {
+  button, 
+  .nav-item, 
+  input[type="text"], 
+  input[type="password"], 
+  input[type="number"],
+  select {
+    min-height: 40px;
+  }
+  
+  .small-btn {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+/* Delete button styling for recent activity */
+.delete-activity {
+  background: #e74c3c !important;
+  color: white !important;
+  border: none;
+  border-radius: 50%;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+
+.delete-activity:hover {
+  background: #c0392b !important;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Overdue item styling */
+.overdue-item {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+  border-left: 4px solid #e74c3c;
+  margin-bottom: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+}
+
+.overdue-item:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.15);
+}
+
+.overdue-date {
+  color: #e74c3c !important;
+  font-weight: bold;
+}
+
+/* Empty states */
+.empty-activity {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Clear Data button specific styling */
+#clearDataBtn {
+  background: #e74c3c !important;
+  color: white !important;
+  border: none;
+  margin-bottom: 10px;
+  margin-left: 900px;
+}
+
+#clearDataBtn:hover {
+  background: #c0392b !important;
+}
+
+/* Enhanced dashboard card interactivity */
+.dash-card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(9, 30, 48, 0.06);
+  text-align: center;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add pointer cursor to interactive cards */
+.dash-card[id*="total"] {
+  cursor: pointer;
+}
+
+.dash-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(9, 30, 48, 0.12);
+}
+
+.dash-card:active {
+  transform: translateY(0);
+}
+
+/* Add a subtle indicator for clickable cards */
+.dash-card::after {
+  content: '↗';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 12px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dash-card:hover::after {
+  opacity: 0.7;
+}
+
+/* Different color accents for each card type */
+.dash-card:nth-child(1) {
+  border-top: 3px solid #27ae60; /* Green for Total Books */
+}
+
+.dash-card:nth-child(2) {
+  border-top: 3px solid #2980b9; /* Blue for Borrowed Books */
+}
+
+.dash-card:nth-child(3) {
+  border-top: 3px solid #f39c12; /* Orange for Reserved Books */
+}
+
+.dash-card:nth-child(4) {
+  border-top: 3px solid #e74c3c; /* Red for Overdue Books */
+}
+
+/* Animation for card highlighting */
+.flash-highlight {
+  animation: cardPulse 1.2s ease;
+}
+
+@keyframes cardPulse {
+  0% {
+    box-shadow: 0 6px 18px rgba(9, 30, 48, 0.06);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(41, 128, 185, 0.3);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 6px 18px rgba(9, 30, 48, 0.06);
+    transform: scale(1);
+  }
+}
+
+/* Card content styling */
+.dash-card h3 {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.dash-card p {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 8px 0;
+  color: #16313d;
+}
+
+/* Add subtle gradient backgrounds */
+.dash-card:nth-child(1) {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9f0 100%);
+}
+
+.dash-card:nth-child(2) {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+}
+
+.dash-card:nth-child(3) {
+  background: linear-gradient(135deg, #ffffff 0%, #fff9f0 100%);
+}
+
+.dash-card:nth-child(4) {
+  background: linear-gradient(135deg, #ffffff 0%, #fff0f0 100%);
+}
+
+/* Delete button styling for recent activity */
+.delete-activity {
+  background: #e74c3c !important;
+  color: white !important;
+  border: none;
+  border-radius: 50%;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.delete-activity:hover {
+  background: #c0392b !important;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Overdue item styling */
+.overdue-item {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffeaea 100%);
+  border-left: 4px solid #e74c3c;
+  margin-bottom: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+}
+
+.overdue-item:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.15);
+}
+
+.overdue-date {
+  color: #e74c3c !important;
+  font-weight: bold;
+}
+
+/* Return item styling */
+.return-item {
+  background: #f0f9ff;
+  border-left: 4px solid var(--accent);
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.return-item:hover {
+  background: #e6f3ff;
+}
+
+/* Trend item styling */
+.trend-item {
+  padding: 10px;
+  border-bottom: 1px solid #f0f3f7;
+  transition: background-color 0.2s ease;
+}
+
+.trend-item:hover {
+  background-color: #f8fafc;
+}
+
+/* Empty states */
+.empty-activity {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Return actions styling */
+.return-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dash-card {
+    padding: 14px;
+  }
+  
+  .dash-card p {
+    font-size: 24px;
+  }
+  
+  .dash-card::after {
+    font-size: 10px;
+    top: 6px;
+    right: 6px;
+  }
+  
+  .delete-activity {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-card {
+    padding: 12px;
+  }
+  
+  .dash-card p {
+    font-size: 22px;
+  }
+  
+  .dash-card::after {
+    display: none;
+  }
+  
+  .return-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* Users page layout */
+.user-grid{display:grid;grid-template-columns:360px 1fr;gap:16px}
+.user-form{min-width:320px}
+.user-table table th, .user-table table td{font-size:14px}
+.user-form input, .user-form select{border-radius:10px;padding:10px}
+
+@media (max-width:900px){
+  .user-grid{grid-template-columns:1fr;}
+  .user-form{order:2}
+  .user-table{order:1}
+}
+
+/* Slight visual polish for Users page */
+#users .form-card{padding:16px}
+#users .table-wrap{padding:10px}
+
+/* User modal tweaks (matches book modal) */
+#userModal .modal-content{max-width:520px}
+
+
+/* Mobile: Hide sidebar by default */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-mobile-wide);
+  }
+  
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    width: var(--sidebar-mobile-wide);
+  }
+  
+  /* Close button for mobile */
+  .close-sidebar {
+    display: block;
+    position: absolute;
+    /* place inside the sidebar (left corner) so it doesn't appear over the overlay */
+    left: 12px;
+    top: 12px;
+    /* subtle translucent button to match sidebar (avoid bright white) */
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 22px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+  }
+  
+  .sidebar:not(.mobile-open) .close-sidebar {
+    display: none;
+  }
+}
+
+/* Desktop: Show sidebar by default */
+@media (min-width: 901px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+  
+  .close-sidebar {
+    display: none;
+  }
+}
+
+
+
+
+/* Show menu button on mobile */
+@media (max-width: 900px) {
+  .menu-btn {
+    display: flex;
+  }
+  
+  /* Hide profile button on very small screens */
+  @media (max-width: 480px) {
+    #profileBtn {
+      display: none;
+    }
+    
+    .header-actions input {
+      max-width: 180px;
+    }
+  }
+}
+
+
+@media (max-width: 480px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Responsive modal */
+@media (max-width: 600px) {
+  .modal-content {
+    max-width: 95%;
+    padding: 15px;
+  }
+}
+
+/* Collapsed sidebar (toggle) - Desktop only */
+@media (min-width: 901px) {
+  .sidebar.collapsed{width:64px}
+  .sidebar.collapsed .brand h2, .sidebar.collapsed .brand small{display:none}
+  .sidebar.collapsed .brand-logo{width:40px;height:40px}
+  .sidebar.collapsed .sidebar-footer .contact{display:none}
+  /* Keep nav items visible but hide only their labels when collapsed - show icons */
+  .sidebar.collapsed nav ul li{display:flex;align-items:center;gap:8px;padding:10px}
+  .sidebar.collapsed nav ul li .nav-label{display:none}
+  .sidebar.collapsed + .univ-header, .univ-header.collapsed{left:64px}
+  .sidebar.collapsed ~ .main-content{margin-left:64px}
+}
+
+
+/* Ensure buttons stack on narrow screens */
+@media (max-width:420px){
+  #changePassword .form-card .btn{flex:1}
+  #changePassword .form-card div{flex-direction:column}
+}
+
+/* Overlay for mobile sidebar */
+@media (max-width: 900px) {
+  .sidebar.mobile-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-mobile-wide);
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+  }
+}
+
+/* Better responsive tables */
+@media (max-width: 768px) {
+  .table-wrap {
+    border-radius: 8px;
+    padding: 4px;
+  }
+  
+  table {
+    font-size: 13px;
+  }
+  
+  th, td {
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+  
+  .small-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+    margin: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-grid,
+  .analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .dash-card,
+  .stat-card {
+    padding: 12px;
+  }
+  
+  .dash-card p,
+  .stat-card p {
+    font-size: 18px;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .page-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .header-actions {
+    gap: 6px;
+  }
+  
+  .header-actions input {
+    min-width: 100px;
+    max-width: 150px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .dashboard-grid,
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dash-card,
+  .stat-card {
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .dash-card h3,
+  .stat-card h3 {
+    margin-bottom: 0;
+    font-size: 13px;
+  }
+  
+  .dash-card p,
+  .stat-card p {
+    font-size: 16px;
+  }
+}
+
+/* Improved mobile sidebar */
+@media (max-width: 900px) {
+  .sidebar.mobile-open {
+    width: var(--sidebar-mobile-wide);
+    z-index: 2000;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .sidebar.mobile-open .nav-item {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  
+  .main-content {
+    transition: margin-left 0.3s ease;
+  }
+}
+
+/* Better modal responsiveness */
+@media (max-width: 640px) {
+  .modal-content {
+    max-width: 95%;
+    margin: 10px;
+    padding: 16px;
+  }
+  
+  .form-card {
+    padding: 16px;
+  }
+  
+  .form-card h2 {
+    font-size: 18px;
+  }
+}
+
+/* Improved button styling for small screens */
+@media (max-width: 480px) {
+  .btn, .btnn, .small-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  
+  .btn.cancel {
+    padding: 8px 10px;
+  }
+}
+
+/* Ensure all interactive elements are touch-friendly */
+@media (max-width: 768px) {
+  button, 
+  .nav-item, 
+  input[type="text"], 
+  input[type="password"], 
+  input[type="number"],
+  select {
+    min-height: 44px;
+  }
+  
+  .small-btn {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
+
+
+@media (min-width: 1200px) {
+  #clearDataBtn {
+    margin-left: 900px;
+  }
+}
+
+@media (max-width: 1199px) {
+  #clearDataBtn {
+    margin-left: auto;
+    display: block;
+  }
+}
+
+
+
+@keyframes cardPulse {
+  0% {
+    box-shadow: 0 6px 18px rgba(9, 30, 48, 0.06);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(41, 128, 185, 0.3);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 6px 18px rgba(9, 30, 48, 0.06);
+    transform: scale(1);
+  }
+}
+
+
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dash-card {
+    padding: 14px;
+  }
+  
+  .dash-card p {
+    font-size: 24px;
+  }
+  
+  .dash-card::after {
+    font-size: 10px;
+    top: 6px;
+    right: 6px;
+  }
+  
+  .delete-activity {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-card {
+    padding: 12px;
+  }
+  
+  .dash-card p {
+    font-size: 22px;
+  }
+  
+  .dash-card::after {
+    display: none;
+  }
+  
+  .return-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+
+@media (max-width:900px){
+  .user-grid{grid-template-columns:1fr;}
+  .user-form{order:2}
+  .user-table{order:1}
+}
+
+
+@media (max-width: 900px) {
+  .sidebar-overlay.active {
+    display: block;
+  }
+}
+
+/* Force mobile sidebar to cover full viewport on small screens (final override) */
+@media (max-width: 900px) {
+  .sidebar.mobile-open {
+    width: 100vw !important;
+    height: 100vh !important;
+    left: 0 !important;
+    top: 0 !important;
+    transform: translateX(0) !important;
+    z-index: 2000 !important;
+    box-shadow: none !important;
+  }
+  /* ensure no underlying scroll and clickable area is full-screen */
+  body.no-scroll { overflow: hidden; }
+}
+
+/* Make mobile-open overlay full width on very small devices */
+@media (max-width: 420px) {
+  /* Use a 200px sidebar on small phones like Galaxy M13 so the sidebar
+     is usable and menu items are easier to tap without covering too much */
+  :root{ --sidebar-mobile-wide: 200px; }
+}
+
+/* Global responsive polish and transitions */
+.sidebar, .sidebar.mobile-open { transition: transform 260ms ease, width 260ms ease, opacity 200ms ease; }
+.sidebar.mobile-open::before { transition: opacity 260ms ease; opacity: 1; }
+.sidebar::before { content: ''; pointer-events: none; }
+
+/* Overlay behaviour: use opacity and pointer-events so clicking closes overlay via JS
+   overlay is implemented using the pseudo-element on .sidebar.mobile-open */
+@media (max-width: 900px) {
+  .sidebar.mobile-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-mobile-wide);
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 999;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sidebar::before { opacity: 0; }
+}
+
+/* Header & layout adjustments for very small screens */
+@media (max-width: 420px) {
+  .univ-header { padding: 8px 12px; height: 72px; align-items: flex-start; }
+  .logo-section { gap: 8px; }
+  .univ-logo { height:40px; width:84px; }
+  .univ-info h1 { font-size:14px; }
+  .header-actions { gap:8px; }
+  .main-content { padding-top: 96px; padding-left: 16px; padding-right: 16px; }
+}
+
+/* Ensure long tables/forms are scrollable and inputs are full width on small devices */
+@media (max-width: 900px) {
+  .table-wrap { overflow-x: auto; }
+  input, select, textarea { font-size: 14px; }
+}
+/* ===== ORIENTATION SPECIFIC ===== */
+/* Portrait */
+@media (max-width: 768px) and (orientation: portrait) {
+  .dashboard-grid,
+  .analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .dash-card,
+  .stat-card {
+    min-height: 80px;
+  }
+}
+
+/* Landscape */
+@media (max-width: 900px) and (orientation: landscape) {
+  .sidebar.mobile-open {
+    width: 250px !important;
+  }
+  
+  .dashboard-grid,
+  .analytics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .main-content {
+    padding-top: 80px;
+  }
+  
+  .univ-header {
+    height: 60px;
+  }
+}
+
+/* ===== FONT SIZE ADJUSTMENTS ===== */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+  
+  .section-title {
+    font-size: 18px;
+  }
+  
+  .sub-title {
+    font-size: 16px;
+  }
+  
+  .page-header h1 {
+    font-size: 18px;
+  }
+}
+
+/* ===== IMPROVED MODAL RESPONSIVENESS ===== */
+@media (max-width: 768px) {
+  .modal {
+    padding: 10px;
+    align-items: flex-start;
+    padding-top: 60px;
+  }
+  
+  .modal-content {
+    max-height: 85vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Form in modals */
+  .modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .modal-content input,
+  .modal-content select {
+    padding: 5px;
+    font-size: 14px;
+  }
+}
+
+/* Further reduce modal input sizes on very small devices for better fit */
+@media (max-width: 420px) {
+  .modal-content form { gap: 4px; }
+  .modal-content input,
+  .modal-content select,
+  .modal-content textarea {
+    padding: 4px !important;
+    font-size: 13px !important;
+    margin-top: 2px !important;
+    border-radius: 8px !important;
+  }
+  /* Slightly reduce modal padding so content fits narrower viewports */
+  .modal-content { padding: 12px !important; max-width: 95% !important; }
+
+  /* Reduce label spacing inside modal forms on very small screens */
+  .modal-content label { margin-top: 4px !important; font-size: 13px !important; }
+
+  /* Override inline action div spacing (e.g. the Save/Cancel button container) */
+  .modal-content form > div {
+    margin-top: 8px !important;
+    gap: 6px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+  }
+}
+@media (max-width: 768px) {
+  .modal-content form { gap: 4px; }
+  .modal-content input,
+  .modal-content select,
+  .modal-content textarea {
+    padding: 4px !important;
+    font-size: 13px !important;
+    /* margin-top: 1px !important; */
+    border-radius: 80px !important;
+  }
+  /* Slightly reduce modal padding so content fits narrower viewports */
+  .modal-content { padding: 12px !important; max-width: 95% !important; }
+
+  /* Reduce label spacing inside modal forms on very small screens */
+  .modal-content label { margin-top: 2px !important; font-size: 13px !important; }
+
+  /* Override inline action div spacing (e.g. the Save/Cancel button container) */
+  .modal-content form > div {
+    margin-top: 8px !important;
+    gap: 6px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+  }
+}
+
+/* ===== BORROW/RETURN FORMS STACKING ===== */
+@media (max-width: 768px) {
+  #borrow .form-card,
+  #reservations .form-card {
+    margin-bottom: 20px;
+  }
+  
+  #borrow .form-card:last-child,
+  #reservations .form-card:last-child {
+    margin-bottom: 30px;
+  }
+}
+
+/* ===== IMPROVED SIDEBAR FOR MOBILE ===== */
+@media (max-width: 900px) {
+  .sidebar.mobile-open {
+    width: 200px !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 2000;
+  }
+  
+  /* Overlay background */
+  .sidebar.mobile-open::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 280px;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+  }
+  
+  .sidebar.mobile-open .nav-item {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+  
+  .sidebar.mobile-open .nav-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+  
+  /* Close button positioning */
+  .close-sidebar {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Compact Book Modal specifically on very small devices */
+@media (max-width: 420px) {
+  /* overall modal compacting */
+  .modal-content { padding: 10px !important; max-width: 96% !important; }
+
+  /* make form rows as tight as possible while keeping inputs tappable */
+  #bookModal .modal-content form { gap: 0 !important; }
+
+  /* labels: remove extra top margin and keep small bottom gap */
+  #bookModal .modal-content label {
+    margin: 0 0 4px 0 !important;
+    font-size: 13px !important;
+    line-height: 1.1 !important;
+    display: block !important;
+  }
+
+  /* compact inputs with small but usable padding */
+  #bookModal .modal-content input,
+  #bookModal .modal-content select,
+  #bookModal .modal-content textarea {
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+    margin: 0 0 6px 0 !important;
+    border-radius: 10px !important;
+    height: 36px !important;
+  }
+
+  /* hide manual <br> spacing in markup */
+  #bookModal br { display: none !important; }
+
+  /* tighten modal title and close spacing */
+  #bookModal .modal-content h2 { margin: 0 0 6px 0 !important; font-size: 16px !important; }
+  #bookModal .modal-content .close { position: absolute; top: 10px; right: 10px; }
+
+  /* action buttons container (Save/Cancel) */
+  #bookModal .modal-content form > div,
+  #bookModal .modal-content form > .actions {
+    margin-top: 6px !important;
+    gap: 6px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* reduce vertical spacing for any form-group wrappers */
+  #bookModal .modal-content .form-group,
+  #bookModal .modal-content .field,
+  #bookModal .modal-content .form-row { margin-bottom: 4px !important; }
+}
+
+/* ===== SPECIFIC PAGE ADJUSTMENTS ===== */
+/* Change Password Page */
+@media (max-width: 480px) {
+  #changePassword .form-card {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  #changePassword .form-card div {
+    flex-direction: column;
+  }
+  
+  #changePassword .form-card .btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
+
+/* Users Page */
+@media (max-width: 768px) {
+  .user-table {
+    margin-bottom: 20px;
+  }
+  
+  #users .page-actions {
+    justify-content: center;
+  }
+}
+
+/* Books Page */
+@media (max-width: 768px) {
+  #books .page-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  #books .btn {
+    width: auto;
+  }
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+/* Focus states for keyboard navigation */
+@media (max-width: 768px) {
+  button:focus,
+  input:focus,
+  select:focus,
+  .nav-item:focus {
+    /* outline: 2px solid var(--accent); */
+    outline-offset: 2px;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+/* Prevent layout shifts */
+@media (max-width: 768px) {
+  .dash-card,
+  .stat-card,
+  .form-card {
+    contain: layout style paint;
+  }
+  
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ===== SAFE AREA INSETS FOR NOTCHED DEVICES ===== */
+@supports (padding: max(0px)) {
+  @media (max-width: 768px) {
+    .univ-header {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+    
+    .main-content {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+    
+    .sidebar.mobile-open {
+      padding-top: env(safe-area-inset-top);
+      padding-left: max(12px, env(safe-area-inset-left));
+    }
+  }
+}
+/* ----------------------------
+   Mobile Screen 420px
+----------------------------- */
+@media (max-width: 420px) {
+  .modal-content {
+    padding: 12px !important;
+    max-width: 95% !important;
+  }
+
+  .modal-content form {
+    gap: 4px;
+  }
+
+  .modal-content input,
+  .modal-content select {
+    padding: 4px !important;
+    font-size: 13px !important;
+  }
+
+  .modal-content label {
+    margin-top: 4px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* ----------------------------
+   Tablet 768px
+----------------------------- */
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 95% !important;
+    padding: 14px !important;
+  }
+
+  .modal-content input,
+  .modal-content select {
+    padding: 6px;
+    font-size: 14px;
+    border-radius: 10px !important;
+  }
+
+  .modal-content label {
+    margin-top: 6px !important;
+  }
+}
+
+/* EXTRA DENSE: Make Book modal rows even more compact on very small screens */
+@media (max-width: 420px) {
+  /* ensure rules override earlier styles */
+  #bookModal .modal-content { padding: 8px !important; }
+
+  /* remove vertical gaps between rows entirely */
+  #bookModal .modal-content form { gap: 0 !important; }
+
+  /* labels: minimal spacing */
+  #bookModal .modal-content label {
+    margin: 0 0 2px 0 !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+  }
+
+  /* make inputs shorter and tighter while remaining usable */
+  #bookModal .modal-content input,
+  #bookModal .modal-content select,
+  #bookModal .modal-content textarea {
+    padding: 3px 8px !important;
+    font-size: 13px !important;
+    margin: 0 0 6px 0 !important;
+    border-radius: 8px !important;
+    height: 32px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* reduce modal title spacing */
+  #bookModal .modal-content h2 { margin: 0 0 6px 0 !important; }
+
+  /* ensure close button doesn't add extra layout space */
+  #bookModal .modal-content .close { top: 8px !important; right: 8px !important; }
+
+  /* very tight action buttons */
+  #bookModal .modal-content form > div { margin-top: 6px !important; gap: 6px !important; }
+}
+
+/* Apply compact spacing for small devices up to 640px so tablets also benefit */
+@media (max-width: 640px) {
+  #bookModal .modal-content { padding: 10px !important; max-width: 96% !important; }
+  #bookModal .modal-content form { gap: 4px !important; }
+  #bookModal .modal-content label { margin: 0 0 4px 0 !important; font-size: 14px !important; }
+  #bookModal .modal-content input,
+  #bookModal .modal-content select,
+  #bookModal .modal-content textarea {
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    margin: 0 0 6px 0 !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+  }
+  #bookModal br { display: none !important; }
+  #bookModal .modal-content h2 { margin: 0 0 8px 0 !important; }
+}
+
+
